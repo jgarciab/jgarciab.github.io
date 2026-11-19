@@ -56,8 +56,7 @@
 
 - title: "Neural Networks: Fitting a Step"
   topic: Machine Learning
-  url: https://github.com/jgarciab/marimo_nn_step_function
-  status: Source available
+  url: https://javier.science/marimo_nn_step_function/
   repo: https://github.com/jgarciab/marimo_nn_step_function
   image: /assets/img/apps/marimo_nn_step_function.png
   description: Explore depth, width, activation functions, and training time through fitted curves and training and validation error.
