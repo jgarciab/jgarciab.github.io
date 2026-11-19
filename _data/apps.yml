@@ -53,3 +53,11 @@
   repo: https://github.com/jgarciab/marimo_splines
   image: /assets/img/apps/marimo_splines.png
   description: Compare polynomial, piecewise, and spline fits, and explore how flexibility affects training and validation error.
+
+- title: "Neural Networks: Fitting a Step"
+  topic: Machine Learning
+  url: https://github.com/jgarciab/marimo_nn_step_function
+  status: Source available
+  repo: https://github.com/jgarciab/marimo_nn_step_function
+  image: /assets/img/apps/marimo_nn_step_function.png
+  description: Explore depth, width, activation functions, and training time through fitted curves and training and validation error.
