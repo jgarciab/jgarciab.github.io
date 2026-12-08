@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is an embedding?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f5f7fa;color:#17283d}
+main{max-width:1260px;margin:auto;padding:12px 24px 10px}
+h1{font-size:26px;margin:0}
+.lede{margin:2px 0 8px;max-width:1060px}
+.lede b{color:#087f8c}
+button{font:inherit;font-size:15px;padding:7px 13px;border:1px solid #c5d0dc;border-radius:8px;background:#fff;color:inherit;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid #087f8c;outline-offset:2px}
+#tabs{display:flex;flex-wrap:wrap;gap:6px}
+#tabs [aria-selected=true]{background:#17283d;color:#fff;border-color:#17283d}
+/* step bar: arrow-shaped segments that interlock */
+#pills{display:flex;margin:10px 0 8px}
+.pill{flex:1;border:0;border-radius:0;padding:9px 18px 9px 30px;background:#e3e9f0;color:#33475b;text-align:left;
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
+.pill+.pill{margin-left:-12px}
+.pill:first-child{padding-left:16px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%)}
+.pill.done{background:#cfe7e9;color:#07606a}
+.pill[aria-current=step]{background:#087f8c;color:#fff;font-weight:600}
+.pill:focus-visible{outline:3px solid #17283d;outline-offset:-6px}
+.say{display:flex;gap:10px;align-items:stretch;margin:0 0 8px}
+.say button{min-width:104px;font-size:16px}
+#next{background:#087f8c;border-color:#087f8c;color:#fff;font-weight:600}
+#explain{flex:1;background:#fff;border:1px solid #dce3eb;border-radius:12px;padding:8px 16px;min-height:98px}
+#say{font-size:19px;margin:0}
+#more{font-size:15px;color:#53677b;margin:3px 0 0}
+#stage{display:block;width:100%;height:auto;max-height:calc(100vh - 320px);background:#fff;border:1px solid #dce3eb;border-radius:12px;font-family:inherit}
+.foot{font-size:12px;color:#53677b;margin:6px 0 0}
+/* text inside the diagram */
+.t{font-size:15px;fill:#17283d}
+.s{font-size:12px;fill:#53677b}
+.h{font-size:15px;font-weight:650;fill:#17283d}
+.m{font-size:12px;fill:#17283d}
+.v{font-size:13px;font-weight:600;fill:#17283d}
+.v.w{fill:#fff}
+.e{font-size:13px;font-weight:700;fill:#087f8c}
+.p{font-size:13px;font-style:italic;fill:#087f8c}
+.num,.cell{font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace}
+.num{fill:#087f8c;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.cell{fill:#17283d;font-weight:500}
+/* step states: elements carry data-on="n" and switch on from step n */
+.rv{opacity:0;transition:opacity .5s}
+.rv.on{opacity:1}
+.lt{fill:#e8edf3;transition:fill .5s}
+.lt.on{fill:var(--c)}
+.ed{stroke:#e8edf3;transition:stroke .5s}
+.ed.on{stroke:var(--c)}
+.item{opacity:.35;transition:opacity .4s}
+.item.on{opacity:1}
+.hl{opacity:0;transition:opacity .25s}
+.cur .hl{opacity:1}
+[data-dim]{transition:opacity .5s}
+[data-dim].dim{opacity:.2}
+#stage.instant *{transition:none!important}
+@media (prefers-reduced-motion:reduce){#stage *{transition:none!important}}
+</style>
+<main>
+  <h1>What is an embedding?</h1>
+  <p class="lede"><b>An embedding is a low-dimensional representation of an observation</b> such as a row of a table, an image or a sentence: a short list of numbers computed by a model. Two observations get similar numbers when they are similar <em>for what the model was built or asked to do</em>.</p>
+  <div id="tabs" role="tablist" aria-label="Kind of data"></div>
+  <div id="pills" aria-label="Steps"></div>
+  <div class="say">
+    <button id="back">← Back</button>
+    <div id="explain" aria-live="polite"><p id="say"></p><p id="more"></p></div>
+    <button id="next">Next →</button>
+  </div>
+  <svg id="stage" viewBox="0 0 1200 440" role="img" aria-label="From left to right: examples, the model, the embedding table and a map of the embeddings"></svg>
+  <p class="foot">These are toy models with hand-picked weights, kept small enough to read, and the sentence numbers are made up. Real embeddings have hundreds of numbers. Use the ← → keys or a presentation clicker to move between steps.</p>
+</main>
+<script>
+const GC=['#3b6ea5','#c0504d','#c99a2e'],TEAL='#087f8c',D=800,TX=680,M={x:915,y:56,w:268,h:300};
+const STEPS=['One example','Through the model','Every example','Close on the map'];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),svg=$('stage');
+const clamp=t=>Math.min(1,Math.max(0,t));
+const shade=t=>`hsl(212,38%,${(93-62*clamp(t)).toFixed(1)}%)`;
+const fmt=(v,k=2)=>(v<0?'−':'')+Math.abs(v).toFixed(k);
+const dotp=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const spread=(n,gap,c=220)=>[...Array(n)].map((_,i)=>c+(i-(n-1)/2)*gap);
+const norm=a=>{const lo=Math.min(...a),hi=Math.max(...a);return a.map(v=>(v-lo)/((hi-lo)||1))};
+const A=(on,d=0)=>`data-on="${on}" data-d="${Math.round(d)}"`;
+const mid='text-anchor="middle"';
+
+// PCA by power iteration; signs chosen so the followed example (row 0) scores positive
+function pca(X){
+  const m=X[0].map((_,j)=>X.reduce((s,r)=>s+r[j],0)/X.length),C=X.map(r=>r.map((v,j)=>v-m[j]));
+  let S=m.map((_,i)=>m.map((_,j)=>C.reduce((s,r)=>s+r[i]*r[j],0)));
+  const W=[0,1].map(()=>{
+    let v=m.map((_,i)=>1+i/7);
+    for(let it=0;it<300;it++){const w=S.map(r=>dotp(r,v)),n=Math.hypot(...w)||1;v=w.map(x=>x/n)}
+    const l=dotp(v,S.map(r=>dotp(r,v)));S=S.map((r,i)=>r.map((x,j)=>x-l*v[i]*v[j]));
+    return dotp(C[0],v)<0?v.map(x=>-x):v});
+  return {m,W,scores:C.map(r=>W.map(w=>dotp(r,w)))};
+}
+
+// drawing helpers
+const txt=(x,y,s,cls='s',extra='')=>`<text class="${cls}" x="${x}" y="${y}" ${extra}>${s}</text>`;
+const node=(x,y,t,on,d,r=13)=>`<circle class="lt" ${A(on,d)} style="--c:${shade(t)}" cx="${x}" cy="${y}" r="${r}" stroke="#c5d0dc"/>`;
+const edge=(x1,y1,x2,y2,w,on,d)=>`<line class="ed" ${A(on,d)} style="--c:rgba(23,40,61,${(.15+.5*w).toFixed(2)})" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${(1+2.5*w).toFixed(1)}"/>`;
+function dense(xa,ya,xb,yb,W,on,d,ra=13,rb=13){
+  const mx=Math.max(...W.flat().map(Math.abs));let s='';
+  yb.forEach((y2,j)=>ya.forEach((y1,i)=>s+=edge(xa+ra,y1,xb-rb,y2,Math.abs(W[j][i])/mx,on,d)));return s}
+const thumb=(im,x,y,c)=>`<rect x="${x}" y="${y}" width="${8*c}" height="${8*c}" fill="#fff" stroke="#c5d0dc"/>`+im.flatMap((r,j)=>r.map((v,i)=>v?`<rect x="${x+i*c}" y="${y+j*c}" width="${c}" height="${c}" fill="#17283d"/>`:'')).join('');
+const caps=l=>l.map(([x,s])=>txt(x,420,s,'s',mid)).join('');
+// list of examples; row 0 is the one we follow, the others light up one by one in step 3
+const items=(ys,draw,[hx,hw,hh])=>ys.map((y,i)=>{const r=`<rect x="${hx}" y="${y-hh/2}" width="${hw}" height="${hh}" rx="7"`;
+  return i?`<g class="item" ${A(3,(i-1)*D)}>${r} class="hl" fill="#d9eeef"/>${draw(i,y)}</g>`
+          :`<g>${r} fill="#d9eeef" stroke="${TEAL}" stroke-width="2"/>${draw(i,y)}</g>`}).join('');
+
+// ---------- snacks (table data) ----------
+const SN=[['Cookie',8,6,2,0],['Cake',9,7,1,0],['Ice cream',8,5,1,0],['Chips',1,7,9,1],['Pretzel',1,2,8,1],['Popcorn',2,4,7,1]];
+const SX=SN.map(r=>r.slice(1,4)),FEAT=['sugar','fat','salt'],snackRows=SN.map((_,i)=>100+i*46);
+const snackInput=()=>txt(26,66,'snack')+FEAT.map((c,j)=>txt(140+j*42,66,c,'s',mid)).join('')
+  +items(snackRows,(i,y)=>txt(26,y+5,SN[i][0],'t')+SX[i].map((v,j)=>txt(140+j*42,y+5,v,'t',mid)).join(''),[14,228,34]);
+const snackCommon={rows:snackRows,groups:['sweet','salty'],g:SN.map(r=>r[4]),label:i=>SN[i][0]};
+
+function tPCA(){
+  const R=pca(SX),V=R.scores,tn=[0,1].map(k=>norm(V.map(r=>r[k]))),mw=Math.max(...R.W.flat().map(Math.abs));
+  const ry=[165,220,275],ax=305,bx=380,wx=[460,545],E=wx.map(x=>[x,355]);
+  const box=(x,y,s,d)=>`<rect x="${x-25}" y="${y-15}" width="50" height="30" rx="5" fill="#fff" stroke="#c5d0dc"/>`+txt(x,y+5,s,'cell rv',`${mid} ${A(2,d)}`);
+  const net=i=>txt(ax,128,SN[i][0].toLowerCase(),'s',mid)+txt(bx,128,'− average','s',mid)
+    +txt((wx[0]+wx[1])/2,112,'× PCA weights','s',mid)+wx.map((x,k)=>txt(x,135,'PC'+(k+1),'s',mid)).join('')
+    +ry.map((y,j)=>txt(ax-32,y+4,FEAT[j],'s','text-anchor="end"')+box(ax,y,SX[i][j],0)+box(bx,y,fmt(SX[i][j]-R.m[j],1),450)
+      +wx.map((x,k)=>`<rect x="${x-28}" y="${y-15}" width="56" height="30" rx="5" fill="${shade(Math.abs(R.W[k][j])/mw*.4)}" stroke="#c5d0dc"/>`+txt(x,y+5,fmt(R.W[k][j]),'cell',mid)).join('')).join('')
+    +txt(ax+38,224,'→','s',mid)+wx.map(x=>edge(x,292,x,340,.4,2,700)+txt(x+8,322,'add up','s')).join('')
+    +E.map(([x,y],k)=>`<rect class="lt" ${A(2,900)} style="--c:${shade(tn[k][i])}" x="${x-12}" y="${y-12}" width="24" height="24" rx="5" stroke="#c5d0dc"/>`).join('');
+  return {...snackCommon,model:'PCA',input:snackInput(),net,E,V,lit:900,labelBelow:true,cols:['PC1','PC2'],axes:['PC1','PC2'],say:[
+    ['Each of these six snacks is described by three numbers: sugar, fat and salt. We will follow the cookie.','An observation can be anything we can describe with numbers. Here it is one row of a table.'],
+    ['PCA subtracts each column’s average and then combines the three numbers, using fixed weights, into two new numbers. These two numbers are the cookie’s embedding.','PCA computes the weights once, from all six snacks. They point in the two directions along which the snacks differ most.'],
+    ['Every snack is processed with the same averages and weights. The result is a new table with one row per snack and two new columns.','This embedding table can replace the original columns in any later analysis.'],
+    ['When each row is drawn as a point, snacks with similar numbers end up close together.','Here “similar” means similar along the two directions PCA kept, where the snacks vary most. The dashed line connects the cookie to its nearest neighbour.']]};
+}
+
+// ponytail: fixed pseudo-random weights stand in for a trained network
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647*2-1;
+const W1=[...Array(5)].map(()=>[0,0,0].map(rnd)),W2=[...Array(4)].map(()=>[...Array(5)].map(rnd)),W3=[[0,0,0,0].map(rnd)];
+const mlp=x=>{const a0=x.map(v=>v/5-1),a1=W1.map(w=>Math.tanh(1.5*dotp(w,a0))),a2=W2.map(w=>Math.tanh(1.5*dotp(w,a1)));return [a1,a2,1/(1+Math.exp(-2*dotp(W3[0],a2)))]};
+function tMLP(){
+  const acts=SX.map(mlp),V=acts.map(a=>a[1]),y0=spread(3,62),y1=spread(5,52),y2=spread(4,54),xo=630;
+  const net=i=>{const [a1,a2,o]=acts[i];
+    return dense(320,y0,420,y1,W1,2,200)+dense(420,y1,525,y2,W2,2,600)
+    +y0.map((y,j)=>{const v=SX[i][j];return node(320,y,v/10,2,0)+txt(320,y+5,v,'v rv'+(v>5?' w':''),`${mid} ${A(2)}`)+txt(300,y+4,FEAT[j],'s','text-anchor="end"')}).join('')
+    +y1.map((y,j)=>node(420,y,(a1[j]+1)/2,2,400)).join('')+y2.map((y,j)=>node(525,y,(a2[j]+1)/2,2,800)).join('')
+    +`<g data-dim="2" data-d="1700">${dense(525,y2,xo,[220],W3,2,1000)}${node(xo,220,o,2,1200)}${txt(xo,197,'liked?','s',mid)}</g>`
+    +txt(xo,256,'not needed','s rv',`${mid} ${A(2,1700)}`)
+    +caps([[320,'input'],[420,'hidden 1'],[525,'hidden 2'],[xo,'prediction']])};
+  return {...snackCommon,model:'neural network',input:snackInput(),net,E:y2.map(y=>[525,y]),V,lit:800,cols:['1','2','3','4'],say:[
+    ['We use the same six snacks, but now a neural network computes the cookie’s embedding.','The network was trained to predict whether people like a snack.'],
+    ['The cookie’s numbers pass through the network from left to right. We stop at the last hidden layer and copy its four numbers, which form the cookie’s embedding.','The prediction itself is not needed. Darker circles hold larger numbers. Any hidden layer would work, and the last one is a common choice.'],
+    ['Every snack passes through the same network and adds a row of four numbers to the table.','The weights stay fixed. Only the values in the circles change from one snack to the next.'],
+    ['Snacks that the network treats as alike end up close together.','The network groups snacks by what matters for predicting whether people like them, so a network trained for a different task would produce a different map. To draw four numbers on a flat map, we reduced them to two with PCA.']]};
+}
+
+// ---------- digits (images) ----------
+const DG=[
+  ['.######.','......#.','.....#..','.....#..','....#...','....#...','...#....','...#....'],
+  ['#######.','.....#..','.....#..','....#...','....#...','...#....','...#....','..#.....'],
+  ['...#....','..##....','...#....','...#....','...#....','...#....','...#....','...#....'],
+  ['....#...','...##...','....#...','....#...','....#...','....#...','....#...','...###..'],
+  ['..###...','.#...#..','.#...#..','.#...#..','.#...#..','.#...#..','.#...#..','..###...'],
+  ['...###..','..#...#.','.#....#.','.#....#.','.#....#.','.#...#..','.#..#...','..##....'],
+].map(d=>d.map(r=>[...r].map(c=>c==='#'?1:0)));
+const KS=[[[-1,2,-1],[-1,2,-1],[-1,2,-1]],[[-1,-1,-1],[2,2,2],[-1,-1,-1]],[[-1,-1,2],[-1,2,-1],[2,-1,-1]],[[2,-1,-1],[-1,2,-1],[-1,-1,2]]];
+const FN=['vertical |','horizontal —','diagonal /','diagonal \\'];
+const conv=(im,k)=>im.map((r,y)=>r.map((_,x)=>{let s=0;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)s+=(im[y+i]?.[x+j]||0)*k[i+1][j+1];return Math.max(0,s)}));
+function tCNN(){
+  const maps=DG.map(im=>KS.map(k=>conv(im,k))),V=maps.map(ms=>ms.map(m=>m.flat().reduce((a,b)=>a+b,0)/64));
+  const mx=Math.max(...maps.flat(3)),vmax=Math.max(...V.flat()),rows=DG.map((_,i)=>78+i*56);
+  const ix=278,iy=188,my=spread(4,66),px=400,ex=505,ey=spread(4,54),oy=spread(10,26),ox=625;
+  const net=i=>{let s=`<rect x="${ix}" y="${iy}" width="64" height="64" fill="#fff" stroke="#c5d0dc"/>`
+      +DG[i].flatMap((r,y)=>r.map((v,x)=>v?`<rect class="lt" ${A(2)} style="--c:#17283d" x="${ix+x*8}" y="${iy+y*8}" width="8" height="8"/>`:'')).join('');
+    my.forEach((cy,k)=>{s+=edge(ix+64,220,px,cy,.3,2,250)+edge(px+40,cy,ex-13,ey[k],.3,2,650)
+      +`<rect x="${px}" y="${cy-20}" width="40" height="40" fill="#fff" stroke="#c5d0dc"/>`
+      +maps[i][k].flatMap((r,y)=>r.map((v,x)=>`<rect class="lt" ${A(2,450)} style="--c:${shade(v/mx)}" x="${px+x*5}" y="${cy-20+y*5}" width="5" height="5"/>`)).join('')
+      +txt(px+20,cy-25,FN[k],'s',mid)});
+    return s+ey.map((y,k)=>node(ex,y,V[i][k]/vmax,2,850)).join('')
+      +`<g data-dim="2" data-d="1750">${ey.map(y=>oy.map(y2=>edge(ex+13,y,ox-8,y2,.1,2,1050)).join('')).join('')}${oy.map((y,d)=>node(ox,y,d===[7,7,1,1,0,0][i]?.95:.12,2,1250,8)+txt(ox+14,y+4,d)).join('')}</g>`
+      +txt(ox,362,'not needed','s rv',`${mid} ${A(2,1750)}`)
+      +caps([[310,'pixels'],[420,'filters'],[ex,'average'],[ox,'prediction']])};
+  return {model:'CNN',rows,groups:['7','1','0'],g:[0,0,1,1,2,2],input:items(rows,(i,y)=>thumb(DG[i],100,y-24,6),[92,64,54]),net,
+    E:ey.map(y=>[ex,y]),V,lit:850,cols:['vert.','horiz.','diag /','diag \\'],img:i=>DG[i],say:[
+    ['Here are six handwritten digits, each an 8 × 8 grid of pixels. We will follow the first 7.','For the computer, each image is a grid of numbers, with 1 for ink and 0 for paper.'],
+    ['Four filters slide over the image, each looking for one kind of stroke. Averaging each filter’s output gives four numbers, which form the 7’s embedding.','We picked these filters by hand; a trained CNN learns its own, and the lecture’s CNN uses a 32-number hidden layer.'],
+    ['Every image goes through the same four filters and adds one row to the table.','Each column measures one kind of stroke: how much vertical, horizontal or diagonal ink the digit contains.'],
+    ['Digits with similar strokes end up close together.','Similarity here depends on what these four filters measure. A CNN trained to recognise digits learns filters that tend to group copies of the same digit.']]};
+}
+
+// ---------- sentences (text) ----------
+const ST=[['I love cookies',0],['I love cake',0],['I like desserts',0],['I hate cookies',1],['I hate cake',1],['Cookies? No thanks',1],['My cat’s name is Meowzers',2]];
+const VG=[[.58,.90,-.08,-.25],[.50,.66,.12,-.30],[.42,.42,-.10,-.22],[.55,-.92,-.05,-.28],[.48,-.68,.15,-.25],[.55,-.40,-.02,-.22],[-.85,.00,.05,1.10]];
+function tText(){
+  const V=VG,rows=ST.map((_,i)=>88+i*44),x1=380,x2=470,ex=575,ey=spread(4,54);
+  // ponytail: the prompt is drawn as two chunks around the sentence, not as real tokens
+  const net=i=>{const W=['…feeling of',...ST[i][0].split(' '),'in one word?'],n=W.length,wy=spread(n,Math.min(64,260/(n-1))),c=n>5?8:10;
+    const L1=W.map((w,p)=>[0,1,2,3].map(d=>Math.sin((w.length*3+p*5+1)*(d+2)*.9)*.8));
+    const L2=W.map((w,p)=>p===n-1?V[i]:[0,1,2,3].map(d=>Math.cos((w.charCodeAt(0)+p*3)*(d+1)*.7)*.7));
+    const bar=(x,y,vals,d)=>`<rect x="${x-8}" y="${y-2*c-1}" width="16" height="${4*c+2}" fill="none" stroke="#c5d0dc"/>`
+      +vals.map((v,k)=>`<rect class="lt" ${A(2,d)} style="--c:${shade((v+1)/2)}" x="${x-7}" y="${y-2*c+k*c}" width="14" height="${c}" stroke="#fff"/>`).join('');
+    let s=txt(262,54,'prompt: What is the feeling of “ … ”, in one word?','p rv',A(2))
+      +W.map((w,p)=>txt(335,wy[p]+5,w,(p&&p<n-1?'t':'p')+' rv',`text-anchor="end" ${A(2)}`)).join('');
+    wy.forEach((yb,p)=>wy.forEach((ya,q)=>{if(q<=p)s+=edge(342,ya,x1-9,yb,.3,2,200)+edge(x1+9,ya,x2-9,yb,.3,2,600)}));
+    return s+wy.map((y,p)=>bar(x1,y,L1[p],400)+bar(x2,y,L2[p],800)).join('')
+      +edge(x2+9,wy[n-1],ex-22,220,.5,2,1000)+txt(514,wy[n-1]+34,'last word','e rv',`${mid} ${A(2,1000)}`)
+      +ey.map((y,k)=>node(ex,y,(V[i][k]+1)/2,2,1100)).join('')
+      +caps([[318,'words'],[x1,'layer 1'],[x2,'layer 2'],[ex,'sentence']])};
+  return {model:'GPT',rows,groups:['likes sweets','dislikes sweets','cat'],g:ST.map(s=>s[1]),
+    input:items(rows,(i,y)=>txt(26,y+5,ST[i][0],'t'),[14,232,34]),net,E:ey.map(y=>[ex,y]),V,lit:1100,cols:['1','2','3','4'],label:i=>ST[i][0],say:[
+    ['Here are seven short sentences. We will follow “I love cookies”.','The model is GPT, the architecture behind chatbots such as ChatGPT. It was trained to predict the next word.'],
+    ['The sentence goes inside a prompt that asks for its feeling. Each word can only look at itself and earlier words, so only the last word has seen the whole input. We copy its numbers.','Steering a model through its input, without retraining it, is called in-context learning. Each bar is one word’s numbers.'],
+    ['Every sentence gets the same prompt and goes through the same model, and we always copy the numbers of the last word.','Short and long sentences both end up as one row of four numbers.'],
+    ['Sentences with a similar feeling end up close together, and the sentence about the cat sits far from the others.','Because the prompt asked about feeling, “Cookies? No thanks” lands with the “hate” sentences. A prompt that asked for the topic would produce a different map.']]};
+}
+
+const TABS=[['Table · PCA',tPCA],['Table · Neural network',tMLP],['Image · CNN',tCNN],['Text · GPT',tText]];
+let tab=0,step=1,T,shown=0,timers=[];
+
+// ---------- shared part: embedding frame and numbers, table, map ----------
+function build(){
+  T=TABS[tab][1]();
+  const F=0,V=T.V,dims=V[0].length,cw=dims===2?70:48,cx=j=>TX+46+j*cw,tw=dims*cw+36,L=T.lit;
+  const near=V.map((v,i)=>[i,i===F?Infinity:Math.hypot(...v.map((x,j)=>x-V[F][j]))]).sort((a,b)=>a[1]-b[1])[0][0];
+  const exs=T.E.map(e=>e[0]),eys=T.E.map(e=>e[1]),x0=Math.min(...exs)-22,y0=Math.min(...eys)-26,y1=Math.max(...eys)+24;
+  let s=txt(20,30,'Examples','h')+txt(262,30,`→ Model: ${T.model}`,'h')
+    +`<g class="rv" ${A(2,L+300)}><rect x="${x0}" y="${y0}" width="${Math.max(...exs)+82-x0}" height="${y1-y0}" rx="10" fill="none" stroke="${TEAL}" stroke-width="2.5"/>${txt(x0,T.labelBelow?y1+18:y0-8,'embedding','e')}</g>`
+    +`<g class="rv" ${A(2,L+300)}>${txt(TX-8,30,'→ Embedding table','h')}${T.cols.map((c,j)=>txt(cx(j),Math.min(66,T.rows[0]-24),c,'s',mid)).join('')}</g>`;
+  T.rows.forEach((y,i)=>{
+    if(i===F)s+=`<rect class="rv" ${A(2,L+300)} x="${TX}" y="${y-17}" width="${tw}" height="34" rx="7" fill="#d9eeef"/>`;
+    if(i===near)s+=`<rect class="rv" ${A(4,800)} x="${TX}" y="${y-17}" width="${tw}" height="34" rx="7" fill="none" stroke="${TEAL}" stroke-width="2" stroke-dasharray="5 4"/>`;
+    s+=`<circle class="rv" ${A(4)} cx="${TX+9}" cy="${y}" r="5" fill="${GC[T.g[i]]}"/>`
+      +V[i].map((v,j)=>`<text class="cell rv" ${i===F?A(2,L+600+j*120):A(3,(i-1)*D+300+j*80)} data-fx="fly" data-dx="${T.E[j][0]+40-cx(j)}" data-dy="${T.E[j][1]-y}" x="${cx(j)}" y="${y+5}" ${mid}>${fmt(v)}</text>`).join('');
+  });
+  // map: equal scale on both axes so distances on the map are honest
+  const P=dims===2?V:pca(V).scores,xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),pad=34;
+  const sc=Math.min((M.w-2*pad)/((Math.max(...xs)-Math.min(...xs))||1),(M.h-2*pad)/((Math.max(...ys)-Math.min(...ys))||1));
+  const cxm=(Math.max(...xs)+Math.min(...xs))/2,cym=(Math.max(...ys)+Math.min(...ys))/2;
+  const Q=P.map(([a,b])=>[M.x+M.w/2+(a-cxm)*sc,M.y+M.h/2-(b-cym)*sc]);
+  // ponytail: greedy label placement (right, left, above, below); a force layout if maps get crowded
+  const boxes=Q.map(([x,y])=>[x-9,y-9,x+9,y+9]),hit=b=>b[0]<M.x||b[2]>M.x+M.w||b[1]<M.y||b[3]>M.y+M.h||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+  const mapLabel=(i,x,y)=>{const w=T.img?24:T.label(i).length*6.6,h=T.img?24:13;
+    const b=[[x+12,y-h/2],[x-12-w,y-h/2],[x-w/2,y-12-h],[x-w/2,y+12]].map(([a,c])=>[a,c,a+w,c+h]).find(b=>!hit(b))||[x+12,y-h/2,x+12+w,y+h/2];
+    boxes.push(b);return T.img?thumb(T.img(i),b[0],b[1],3):txt(b[0],b[1]+10,T.label(i),'m')};
+  let lx=M.x;
+  s+=`<g class="rv" ${A(4)}>${txt(M.x-8,30,'→ Map','h')}<rect x="${M.x}" y="${M.y}" width="${M.w}" height="${M.h}" rx="8" fill="#fafbfc" stroke="#dce3eb"/>`
+    +(T.axes?txt(M.x+M.w/2,M.y+M.h+16,T.axes[0],'s',mid)+`<text class="s" transform="translate(${M.x-6} ${M.y+M.h/2}) rotate(-90)" ${mid}>${T.axes[1]}</text>`
+            :txt(M.x+M.w/2,M.y+M.h+16,'reduced to 2D with PCA','s',mid))
+    +T.groups.map((g,k)=>{const o=`<circle cx="${lx+5}" cy="${M.y+M.h+35}" r="5" fill="${GC[k]}"/>`+txt(lx+14,M.y+M.h+39,g);lx+=28+g.length*7;return o}).join('')+'</g>'
+    +`<g class="rv" ${A(4,800)}><line x1="${Q[F][0]}" y1="${Q[F][1]}" x2="${Q[near][0]}" y2="${Q[near][1]}" stroke="${TEAL}" stroke-width="2" stroke-dasharray="5 4"/></g>`
+    +Q.map(([x,y],i)=>`<g class="rv" ${A(4,200+i*90)}>${i===F?`<circle cx="${x}" cy="${y}" r="12" fill="none" stroke="${TEAL}" stroke-width="2.5"/>`:''}<circle cx="${x}" cy="${y}" r="7" fill="${GC[T.g[i]]}" stroke="#fff" stroke-width="2"/>${mapLabel(i,x,y)}</g>`).join('');
+  svg.innerHTML=T.input+'<g id="net"></g>'+s;
+  showNet(0);
+}
+
+// draw the model with example i flowing through it (new elements take the current step's state without animating)
+function showNet(i){
+  shown=i;
+  const g=$('net');
+  g.innerHTML=T.net(i)+T.E.map(([x,y],j)=>`<text class="num rv" ${A(2,T.lit+300)} x="${x+20}" y="${y+5}">${fmt(T.V[i][j])}</text>`).join('');
+  g.querySelectorAll('[data-on]').forEach(el=>el.classList.toggle('on',step>=+el.dataset.on));
+  g.querySelectorAll('[data-dim]').forEach(el=>el.classList.toggle('dim',step>=+el.dataset.dim));
+  svg.querySelectorAll('.item').forEach((el,k)=>el.classList.toggle('cur',k+1===i));
+}
+// step 3: every other example passes through the model in turn, then we return to the followed one
+function runSeq(){
+  const n=T.V.length;
+  for(let i=1;i<n;i++)timers.push(setTimeout(()=>showNet(i),(i-1)*D));
+  timers.push(setTimeout(()=>showNet(0),(n-1)*D+700));
+}
+
+const fly=(el,d)=>{const t=`translate(${el.dataset.dx}px,${el.dataset.dy}px)`;
+  el.animate([{transform:t,opacity:0},{transform:t,opacity:1,offset:.25},{transform:'translate(0px,0px)',opacity:1}],{duration:700,delay:d,easing:'ease-in-out',fill:'backwards'})};
+function apply(anim){
+  timers.forEach(clearTimeout);timers=[];
+  svg.getAnimations({subtree:true}).filter(a=>a.constructor===Animation).forEach(a=>a.cancel());
+  if(shown!==0)showNet(0);
+  if(!anim)svg.classList.add('instant');
+  for(const el of svg.querySelectorAll('[data-on]')){
+    const on=step>=+el.dataset.on,fresh=anim&&on&&!el.classList.contains('on'),d=fresh?+el.dataset.d:0;
+    el.style.transitionDelay=d+'ms';
+    el.classList.toggle('on',on);
+    if(fresh&&!calm&&el.dataset.fx)fly(el,d);
+  }
+  for(const el of svg.querySelectorAll('[data-dim]')){
+    const dim=step>=+el.dataset.dim;
+    el.style.transitionDelay=(anim&&dim&&!el.classList.contains('dim')?+el.dataset.d:0)+'ms';
+    el.classList.toggle('dim',dim);
+  }
+  if(anim&&step===3&&!calm)runSeq();
+  if(!anim){svg.getBoundingClientRect();svg.classList.remove('instant')}
+}
+function ui(){
+  [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-selected',i===tab));
+  [...$('pills').children].forEach((b,i)=>{b.classList.toggle('done',i+1<step);i+1===step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+  $('back').disabled=!tab&&step===1;
+  $('next').disabled=tab===3&&step===4;
+  $('next').textContent=step<4||tab===3?'Next →':`Next: ${TABS[tab+1][0]} →`;
+  [$('say').textContent,$('more').textContent]=T.say[step-1];
+}
+function go(t,s){
+  const fwd=t===tab&&s===step+1;
+  if(t!==tab){tab=t;step=s;build();apply(false)}else{step=s;apply(fwd)}
+  ui();
+}
+const next=()=>step<4?go(tab,step+1):tab<3&&go(tab+1,1);
+const back=()=>step>1?go(tab,step-1):tab>0&&go(tab-1,4);
+
+$('tabs').innerHTML=TABS.map(([n],i)=>`<button role="tab" onclick="go(${i},1)">${n}</button>`).join('');
+$('pills').innerHTML=STEPS.map((s,i)=>`<button class="pill" onclick="go(tab,${i+1})"><b>${i+1}</b>&nbsp; ${s}</button>`).join('');
+$('back').onclick=back;$('next').onclick=next;
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){next();e.preventDefault()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){back();e.preventDefault()}});
+build();apply(false);ui();
+</script>
+</html>

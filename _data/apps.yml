@@ -63,9 +63,15 @@
 
 - title: What is an embedding?
   topic: Machine Learning
-  url: https://ml4prediction.github.io/embeddings.html
+  url: https://javier.science/embeddings.html
   image: /assets/img/apps/embeddings_demo.png
   description: Follow how models turn tables, images, and text into embeddings and see which examples land close together.
+
+- title: NLP Embeddings Comparison
+  topic: Machine Learning
+  url: https://javier.science/nlp_embeddings_comparison.html
+  image: /assets/img/apps/nlp_embeddings_comparison.png
+  description: See how TF-IDF, GloVe, Sentence-BERT, and Qwen3-Embedding represent similarity among the same sentences.
 
 - title: "Fairness: which error, compared with whom?"
   topic: Machine Learning
