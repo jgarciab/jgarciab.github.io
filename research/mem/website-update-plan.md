@@ -1,80 +1,107 @@
 # Website update plan
 
-Status: plan only. No page has been changed yet.
+Status: waiting for approval, section by section. No page has been changed yet.
 Branch: `jgb/peaceful-clarke-0yt5qf`. Last updated: 2026-12-26.
 
-Facts marked **[you]** need Javier's answer. Everything else was checked against the repo, OpenAlex, or web search results. `odissei-soda.nl` and `uu.nl` could not be opened from the working environment, so claims about them come from search results.
+Each section stands alone and can be approved, changed, or dropped without the others. Section 9 (layout) holds the shared style; without it, the text changes still work in the current design.
 
-## Summary
+`odissei-soda.nl`, `uu.nl`, `nwo.nl`, and `zonmw.nl` could not be opened from the working environment. Facts from those sites come from search results. Paper details come from OpenAlex.
 
-| Section | Main problem | Main change |
+Decided by Javier: title is Assistant Professor of Social Data Science; SoDa lead since 2026; PhD in Computational Political Economy; SoDa is the role to feature.
+
+| # | Section | Approved |
 |---|---|---|
-| About | Three bullets; SoDa role is out of date | First-person bio, SoDa lead in the first sentence |
-| Research | Six coloured tiles, no papers visible | Plain list of lines, then recent papers |
-| Project pages | Five preprints since published or retitled; 2026 papers missing | Update records, put papers before grants |
-| Teaching | Editions stop at 2024; one course has no link | Same plain list, current years, link to apps |
-| Apps | Fine; not linked from Teaching | Small fixes only |
-| CV | No SoDa lead role; no teaching or papers | Add role, fix PhD title, add PDF |
-| Team | Two columns squeezed onto phones | Fix layout, confirm people |
-| All pages | Text touches the screen edge on phones | Fix spacing, narrower text, local fonts |
+| 1 | About | |
+| 2 | Research page | |
+| 3 | Project pages and grants | |
+| 4 | Publications | |
+| 5 | Teaching | |
+| 6 | Apps | |
+| 7 | CV | |
+| 8 | Team | |
+| 9 | Layout, all pages | |
 
 ## 1. About
 
-Replace the title lines and bullets with a short first-person bio. The photo and contact details move to the right.
+**Now:** two title lines, three bullets, and a short history. SoDa appears only as an affiliation.
 
-Draft:
+**Change:** first-person bio with SoDa first. Photo and contact details move to the right.
 
 > **Hi, I'm Javier!**
 >
 > I'm an Assistant Professor of Social Data Science at Utrecht University, where I lead the [ODISSEI Social Data Science (SoDa) team](https://odissei-soda.nl/) in the Department of Methodology, Statistics and Data Science.
 >
-> My research asks how networks shape inequality, polarization, and economic power. I study the ties between people, in families, schools, neighborhoods, and online, and the ties between companies, through ownership chains and tax havens.
+> SoDa is the data science team of [ODISSEI](https://odissei-data.nl/), the Dutch national research infrastructure for the social sciences. We are data scientists, statisticians, and research engineers who help social scientists use computational methods, through consultations, joint projects, fellowships, workshops, and open-source software such as [netCBS](https://github.com/sodascience/netCBS) and [WebSweep](https://doi.org/10.5281/zenodo.18980898).
 >
-> I work with population registers, digital traces, and corporate records, combining network science, machine learning, and language models. I am especially interested in where prediction fails: when a model works for some groups and not for others, the gap shows where our theories need work. My NWO Veni project uses this idea to study upward mobility in the Netherlands.
+> My own research asks how networks shape inequality, polarization, and economic power. I study ties between people, in families, schools, neighborhoods, and online, and ties between companies, through ownership chains and tax havens. I work with population registers, digital traces, and corporate records, combining network science, machine learning, and language models.
 >
-> At SoDa, we help social scientists use computational methods. We join research projects, build open-source software such as [netCBS](https://github.com/sodascience/netCBS) and [WebSweep](https://doi.org/10.5281/zenodo.18980898), and teach workshops. I also direct the [Network Science summer school](https://net-science.github.io/) and am an Associate Member of the Centre for Complex Systems Studies.
+> I am especially interested in where prediction fails. When a model works for some groups and not for others, the gap shows where our theories need work. My [NWO Veni project](https://www.nwo.nl/en/projects/viveni231s148) (2025–2029) uses this idea to study upward mobility in the Netherlands.
 >
-> Before Utrecht, I was a postdoc at the University of Amsterdam and Charles University, and a data scientist at the Tax Justice Network. I hold a PhD from the University of Amsterdam (CORPNET group), an MSc in Computer Science from the University of Vermont, and a BSc in Biotechnology from the University of León.
+> I also teach network science and digital trace data, and I am an Associate Member of the Centre for Complex Systems Studies.
+>
+> Before Utrecht, I was a postdoc at the University of Amsterdam and Charles University, and a data scientist at the Tax Justice Network. I hold a PhD in Computational Political Economy from the University of Amsterdam (CORPNET group), an MSc in Computer Science from the University of Vermont, and a BSc in Biotechnology from the University of León.
 >
 > For more, see my research, CV, or Google Scholar.
 
-To check:
+Also update the site description in `_config.yml` to match.
 
-- **[you]** Title. The site uses both "Assistant Professor, Social Data Science" (Team) and "Assistant Professor in Methodology & Statistics" (CV). The draft uses the first.
-- **[you]** Committees, boards, or other roles to add. Robert's bio has a full paragraph of these; the repo lists none for you beyond CCSS.
-- The department is now called "Methodology, Statistics and Data Science". The site still says "Methodology and Statistics".
-- Update `description` in `_config.yml` to match the new bio.
+## 2. Research page
 
-## 2. Research
+**Now:** six coloured tiles. No paper is visible without opening a project page.
 
-### Research page
+**Change:** one page with three blocks.
 
-- Replace the six coloured tiles with a plain list: title, years, and a two-sentence summary that opens with the question.
-- Drop "Explore the tiles below" and the hover hint "click for more info".
-- Add "Recent papers" (five or six) below the current lines. At the moment a visitor must open a project page to see any paper.
-- Add an "All publications" page at `/publications/`, grouped by year and built from `_data/publications.yml`. It is linked from Research, not from the menu.
-- Rename "Previous Projects" to "Earlier work" and move it to the bottom.
+1. An opening sentence: "I study how networks shape inequality, polarization, and economic power, using population registers, digital traces, and corporate records."
+2. The four current lines as a plain list with years and these summaries:
 
-Shorter summaries:
-
-| Line | Draft summary |
+| Line | Summary |
 |---|---|
 | Machine Learning in Social Science | What can prediction tell us about society? I compare how well models predict life outcomes across groups, and use the gaps to find where current theories fall short. |
 | Networks, Inequality and Polarization | How do our ties shape who gets ahead and how we divide politically? I combine population-scale networks with survey and social media data to study mobility, voting, and polarization. |
 | Taxation and Economic Crime | How do companies use ownership structures and jurisdictions to avoid tax or hide illicit money? I map corporate networks to estimate how much profit is shifted, where it goes, and who helps. |
 | ODISSEI Social Data Science | How can social scientists make better use of registry and digital data? I lead the SoDa team, which works with researchers across the Netherlands on joint projects, open-source software, and training. |
 
-### Project pages
+3. The five most recent papers, with a link to all publications.
 
-- Replace the row of coloured boxes with a "← Research" link.
-- Order: story, papers, funding. Grants now push the papers below the fold.
-- Show each grant on two lines. The Veni and ZonMw grants appear on two pages with different descriptions; keep one description of each.
-- **ODISSEI SoDa** needs the most work: your role reads "Team member", and there are no papers or software. Change the role to team lead, and list netCBS, WebSweep, ArtScraper, the LLM annotation tutorial, and PreFer.
-- **Taxation:** the AMLC grant text says "PhD research (Elena)". Use the full name and add the 2026 EPJ Data Science paper.
-- **[you]** Several grants have end dates in 2024 or 2025 (ZonMw, ADS SIG, FSBS). Finished or extended?
-- **[you]** In November 2025, NWO awarded ODISSEI EUR 16 million. Is SoDa funded from it, and should the page say so?
+"Previous Projects" becomes "Earlier work" at the bottom, with its text unchanged.
 
-### Publications to update
+## 3. Project pages and grants
+
+**Now:** coloured boxes at the top, then grants, then papers. The SoDa page has no papers and calls you a team member.
+
+**Change:** a "← Research" link, then story, papers, and funding. Each grant takes two lines.
+
+**SoDa page, new text:**
+
+> SoDa is the social data science team of ODISSEI, the Dutch national research infrastructure for the social sciences. We are data scientists, statisticians, and research engineers who help social scientists with computational research. I have led the team since 2026.
+>
+> Researchers at ODISSEI member organisations can come to us for a free consultation, a longer collaboration, or a [SoDa fellowship](https://odissei-soda.nl/fellowship/) of three to five months. We also publish [tutorials](https://odissei-soda.nl/tutorials/) and open-source software, and run [workshops](https://odissei-soda.nl/workshops/).
+
+It then lists the LLM annotation tutorial, two papers on the PreFer fertility challenge, the benchmark paper, WebSweep, netCBS, and ArtScraper.
+
+**Grants:**
+
+| Grant | Now | Change |
+|---|---|---|
+| NWO Veni | 2024–2027 | 2025–2029, as [NWO lists it](https://www.nwo.nl/en/projects/viveni231s148) |
+| NWO Embedded Lives | Short title | Full title: "Embedded Lives: Graph-Based Modeling of Population-Scale Life Courses". Dates not found, so 2025–2026 stays |
+| ZonMw vaccination profiles | "BePrepared", 2024–2025 | Use the project's own title, "Modelling citizens' vaccination choice profiles for more targeted interventions". [ZonMw](https://projecten.zonmw.nl/nl/project/het-modelleren-van-vaccinatie-keuze-profielen-van-burgers-voor-doelgerichtere-interventies) dates it September 2024 to December 2025 and describes BePrepared as a related consortium. Shown as finished |
+| ADS SIG grant | 2024–2025 | No change; nothing found online. Shown as finished |
+| FSBS starter grant | 2024 | "2024–", because it funds a PhD that is still running. "Ozgur Togay PhD line" becomes "PhD project of Özgür Togay" |
+| AMLC co-funding | "Elena", ongoing | Full name; nothing found online about dates |
+| ODISSEI SoDa | "Team member" | Removed as a grant. The role moves to the text |
+
+Not added: The Macroscope, NWO's EUR 16.7 million grant to ODISSEI and CLARIAH (2026–2036). No source names you or SoDa in it.
+
+The story text on the other project pages stays as it is.
+
+## 4. Publications
+
+**Now:** 43 records. Several are out of date, nine recent ones are missing, and there is no full list.
+
+**Change:** correct the records, and add one page at `/publications/`, grouped by year. Research and CV link to it; the menu does not change.
+
+**Update five records:**
 
 | Current entry | Change |
 |---|---|
@@ -84,7 +111,7 @@ Shorter summaries:
 | Did the Tax Cuts and Jobs Act… (NBER 2022) | Published: *IMF Economic Review* 2026, [10.1057/s41308-025-00299-6](https://doi.org/10.1057/s41308-025-00299-6) |
 | Prediction Gaps as Pathways to Explanation (arXiv 2025) | Retitled on arXiv: "Beyond Parents? Prediction Gaps in University Completion Using Population-Scale Networks and Flexible Machine Learning" |
 
-### Publications to add
+**Add nine recent records:**
 
 | Paper | Venue | Page |
 |---|---|---|
@@ -94,96 +121,115 @@ Shorter summaries:
 | Togay, Garcia-Bernardo, Kunneman, Giachanou, Large Language Models Unpack Complex Political Opinions through Target-Stance Extraction | PoliticalNLP workshop at LREC 2026, [10.63317/3ivad4jwtca2](https://doi.org/10.63317/3ivad4jwtca2) | Networks |
 | Abreu et al., Predicting COVID-19 Vaccination Decision-Making Profiles Among Dutch Adults | *Studies in Health Technology and Informatics* 2026, [10.3233/shti260628](https://doi.org/10.3233/shti260628) | ML |
 | Ali, Garcia-Bernardo, A Nationwide Study of the Effects of Parental Income and Education on Infant Health at Birth in The Netherlands | *International Journal for Population Data Science* 2026, [10.23889/ijpds.v11i5.3809](https://doi.org/10.23889/ijpds.v11i5.3809) | Networks or SoDa |
-| Stausholm, Garcia-Bernardo, A Practical Guide to LinkedIn Advertising Reach Data for Social Science | 2026, [10.17617/2.3706150](https://doi.org/10.17617/2.3706150). **[you]** venue is unclear in OpenAlex | Taxation |
+| Stausholm, Garcia-Bernardo, A Practical Guide to LinkedIn Advertising Reach Data for Social Science | MPIfG Discussion Paper 26/1, 2026, [10.17617/2.3706150](https://doi.org/10.17617/2.3706150) | Taxation |
 | Walentek, Garcia-Bernardo, Computational Methods in International Political Economy | SocArXiv 2025, [10.31235/osf.io/863bu_v1](https://doi.org/10.31235/osf.io/863bu_v1) | ML |
 | Garcia-Bernardo, Gerbrands, Koemans, WebSweep | Software 2026, [10.5281/zenodo.18980898](https://doi.org/10.5281/zenodo.18980898) | SoDa |
 
-Older work not on the site. Add to the full list only:
+**Add four older records, to the full list only:**
 
 - Garcia-Bernardo, Haberly, Janský, Palanský, Secchini, The indirect costs of corporate tax avoidance exacerbate cross-country inequality. WIDER 2022, [10.35188/unu-wider/2022/164-8](https://doi.org/10.35188/unu-wider/2022/164-8)
 - Reurink, Garcia-Bernardo, Firm Claims. In *Capital Claims*, Routledge 2022, [10.4324/9781003218487-14](https://doi.org/10.4324/9781003218487-14)
 - Millán-Narotzky, Garcia-Bernardo, Diakité, Meinzer, Tax Treaty Aggressiveness. ICTD 2021, [10.19088/ictd.2021.015](https://doi.org/10.19088/ictd.2021.015)
 - Garcia-Bernardo, Dodds, Johnson, Quantitative patterns in drone wars. *Physica A* 2015, [10.1016/j.physa.2015.09.055](https://doi.org/10.1016/j.physa.2015.09.055)
 
-### Errors in existing entries
+**Fix errors:**
 
-- **States versus Corporations** (2017) is listed under your publications, but the authors are Babić, Fichtner, and Heemskerk. **[you]** Remove it, or label it as related work? The link is also wrong: OpenAlex gives 10.1080/03932729.2017.1389151, and the site has …1389156.
-- **Institutional shareholding** (2023) omits Guido Franco, gives the venue as "OECD Observer", and has no link. It is an OECD Economics Department Working Paper, [10.1787/d398e5b4-en](https://doi.org/10.1787/d398e5b4-en).
-- **The promise and perils of using big data** (2018) lists four authors; there are nine, and Kevin Young is second.
-- **Where is the global corporate elite?** (2016) is listed as an arXiv preprint. It appeared in *Sociologica*.
-- **Uncovering the size of the illegal corporate service provider industry** (2022) links to arXiv. The published version is [10.1140/epjds/s13688-022-00334-w](https://doi.org/10.1140/epjds/s13688-022-00334-w).
-- Name spelling varies: Jansky/Janský, Torslov/Tørsløv, Luken/Lüken, Ozgur/Özgür.
-- ArtScraper is in the data file but shown on no page.
+- Remove "States versus Corporations" (2017). The authors are Babić, Fichtner, and Heemskerk.
+- "Institutional shareholding" (2023): add Guido Franco, change the venue to OECD Economics Department Working Papers, and link [10.1787/d398e5b4-en](https://doi.org/10.1787/d398e5b4-en).
+- "The promise and perils of using big data" (2018): there are nine authors, not four, and Kevin Young is second.
+- "Where is the global corporate elite?" (2016): published in *Sociologica*, not only on arXiv.
+- "Uncovering the size of the illegal corporate service provider industry" (2022): link to [EPJ Data Science](https://doi.org/10.1140/epjds/s13688-022-00334-w) instead of arXiv.
+- Spell names consistently: Janský, Tørsløv, Lüken, Özgür.
 
-### Data file
+**Data file:** add a DOI and a date to each record so that recent papers sort themselves. Remove the unused `tags`, which include "High impact" labels that anyone can read in the repo.
 
-- Store the DOI for every paper and link through it.
-- Add a `date` to each record so that recent papers sort themselves.
-- Remove `tags`. No page shows them, and labels such as "High impact" are readable in the public repo.
+## 5. Teaching
 
-## 3. Teaching
+**Now:** four coloured tiles with "Click on the tiles below". Editions stop at 2024 or 2025.
 
-- Use the same plain list as Research: title, years, one sentence, then level and institution.
-- Drop "Click on the tiles below".
-- Add a short "Interactive apps" paragraph that links to Apps.
-- Show the other courses as one line each, with the years on the right.
+**Change:** the same plain list as Research.
 
-| Course | Update |
-|---|---|
-| Network Science Summer School | Add 2025 (7–11 July) and 2026 (13–17 July). Say that you are course director. **[you]** Is `net-science.github.io` current? Search still shows the 2024 edition. |
-| Digital Trace Data | Add 2025 (manual dated 19 August 2025). **[you]** 2026? |
-| Processing Complex Data | Link to <https://processingcomplexdata.github.io/>. Rewrite the description: the course is now hackathon-style, and each group teaches one data type to the class. **[you]** "Upcoming", or already taught? |
-| Data Visualization Workshop | The November 2025 edition is confirmed. **[you]** 2026? |
-| Applied Data Science and Visualization | The UU catalogue calls it "Applied Data Analysis and Visualisation". The link goes to the 2022 course site. **[you]** Is there a newer link, and did you teach it in 2026? |
+| Course | Years shown | Text |
+|---|---|---|
+| Network Science Summer School | 2022–2026 | A one-week introduction to network science, from describing networks to community detection, link prediction, and network inference, with practicals in Python and R. (Course director) |
+| Digital Trace Data | 2023–2026 | How to collect, clean, and analyze digital trace data, with emphasis on measurement, ethics, and bias. |
+| Processing Complex Data | None; "2.5 EC" instead | Hackathon-style course in which each group takes one type of complex data from raw source to a baseline model, and teaches it to the class. Links to <https://processingcomplexdata.github.io/> |
+| Data Visualization Workshop | 2019–2025 | A hands-on day on designing clear, reproducible charts and using them to tell a story. |
 
-## 4. Apps
+- The summer school is not in the 2027 programme found by search; it is provisionally planned for 2028.
+- The Digital Trace Data site shows a 2026/27 edition with you as a teacher.
+- Processing Complex Data is in the second semester of the research master. No first year was found.
 
-- Keep the image grid. Screenshots are useful here, unlike on Research and Teaching.
-- Order the network apps as you would teach them: Intro to Networks, Network Algebra, Community Detection, Node Embeddings, Schelling. They are now in the order they were added.
-- Remove the "Repo: marimo_…" line. It looks like a link but is not one.
+**Interactive apps:** one new paragraph linking to three apps and the Apps page.
+
+**Other courses**, one line each: Applied Data Analysis and Visualisation (the catalogue name; 2023–2025), Network Science workshop at the SICSS-ODISSEI summer school (new; 2022–2023), Introduction to R, Web Scraping, Working with Data.
+
+## 6. Apps
+
+**Now:** a grid of 12 screenshots in two groups. This works well.
+
+**Change:**
+
+- Order the network apps as you would teach them: Intro to Networks, Network Algebra, Community Detection, Node Embeddings, Schelling.
+- Remove the "Repo: marimo_…" line, which looks like a link but is not one.
 - Shrink the screenshots. Five are 470–650 KB each, and one is 3840 px wide.
 
-## 5. CV
+## 7. CV
 
-- Add "Lead, ODISSEI Social Data Science (SoDa) team". **[you]** Start date? The current text says only "Development of software … in the SoDa team".
-- PhD title: the CV says "Computational Political Science", and About says "Political Economy". **[you]** Which one is on the diploma?
-- Add short Teaching and Selected Publications sections that link to those pages.
-- **[you]** Add grants, awards, and invited talks from 2026. I found none by search.
-- Offer a PDF. The only full version is an Overleaf link, and search engines still list an old `assets/CV.pdf` that is no longer in the repo.
-- Remove the boxes around each section, to match the other pages.
+**Now:** no SoDa role, and no teaching or publications.
 
-## 6. Team
+**Change:**
 
-- Fix the phone layout: cards stay in two 188 px columns because a later CSS rule overrides the one-column rule.
-- Remove your own card. It repeats About and lists every project.
-- Cut "Projects Involved" from the cards, or shorten it to one line.
-- **[you]** Confirm status and dates for everyone listed as current.
-- **[you]** Andrea Longobucco appears only under Former, and a second entry is commented out in `_data/people.yml`. Which one should show?
-- **[you]** Should the page also show the SoDa team, or link to the SoDa site? Recommendation: link, so there is one list to maintain.
-- Add 2026 thesis supervision. **[you]** Names or themes?
+- New first entry: "Lead, ODISSEI Social Data Science (SoDa) team, 2026–Present".
+- "Assistant Professor in Methodology & Statistics" becomes "Assistant Professor of Social Data Science", with the department's current name.
+- "PhD Candidate, PhD in Computational Political Science" becomes "PhD in Computational Political Economy".
+- Grants: use the full titles from section 3. No grants or awards from 2026 were found.
+- New Teaching section: the four main courses with years.
+- New Selected Publications section, eight papers:
+  1. Reproducible text annotation with LLMs (*Patterns*, 2026)
+  2. Population-scale network embeddings (*Scientific Reports*, 2026)
+  3. Did the Tax Cuts and Jobs Act Reduce Profit Shifting? (*IMF Economic Review*, 2026)
+  4. Negative ties highlight hidden extremes (*Network Science*, 2025)
+  5. Profit shifting of multinational corporations worldwide (*World Development*, 2024)
+  6. Multinational corporations and tax havens (*International Tax and Public Finance*, 2021)
+  7. Uncovering offshore financial centers (*Scientific Reports*, 2017)
+  8. Hidden power of the Big Three? (*Business and Politics*, 2017)
+- Remove the boxes around sections. Keep the Overleaf link, renamed "Full CV".
 
-## 7. Design, all pages
+## 8. Team
 
-Keep the site as it is: one stylesheet, no framework, no new dependencies. The changes mostly remove things.
+**Now:** photo cards that repeat the project list. On phones they stay in two narrow columns.
 
-1. **Fix phone margins.** Text now touches the edge of the screen, because `.page-content` and `.header-row` reset the side padding set by `.container`.
-2. **One accent colour.** Remove the ten band colours, the shadows, and the hover hints. Use thin lines between items.
-3. **Narrower text.** Lines are about 1,000 px wide. Use an 880 px page with text up to about 700 px.
-4. **Theme button on the menu row** on phones. It now wraps onto its own line.
-5. **Follow the visitor's light or dark setting.** The site always starts in light mode.
-6. **Host the fonts locally.** Same typefaces, but no request to Google on each visit. Include the extended Latin files, needed for names such as Babić.
-7. **One SoDa link.** The header points to `www.odissei-soda.com`; everything else uses `odissei-soda.nl`.
-8. **Stop publishing working files.** `Gemfile` and `scripts/` are currently served on the site.
+**Change:** a list with photos, and one line at the top linking to the full SoDa team. Your own card goes.
 
-Menu stays at six items: About, Research, Teaching, Apps, CV, Team.
+| Person | Change | Source |
+|---|---|---|
+| Taymara C. Abreu | Postdoctoral Researcher becomes "Data Scientist & Operations Manager, SoDa" | SoDa team page |
+| Elena Candellone | Still PhD candidate, 2022–. Add Daniel Oberski as co-supervisor, and add financial crime networks to the topic | UU staff page |
+| Özgür Togay | Still PhD candidate. Correct the spelling of the name | 2026 paper |
+| Christine Hedde-von Westernhagen | Add "Now PhD candidate at Eindhoven University of Technology" | TU/e page |
+| Andrea Longobucco | Stay under Former. Add "Now PhD candidate at Utrecht University School of Economics", and delete the commented-out second entry. UU lists other supervisors | UU project page |
+| Everyone else | No change | |
 
-## Order of work
+Other Supervision stays as it is. Nothing was found for 2026.
 
-1. Layout fixes and shared list style (section 7)
-2. About
-3. Publication data, then Research, project pages, and the full list
-4. Teaching, with links to Apps
-5. CV and Team, after the open questions are answered
-6. Update `README.md`, run `scripts/validate_publications.py`, build, and check every page on desktop and phone, in light and dark
+## 9. Layout, all pages
 
-Steps 1 to 4 can start now. Where an answer is missing, the current text stays.
+**Now:** ten band colours, card shadows, hover hints, and lines about 1,000 px wide.
+
+**Change:** one stylesheet, no framework, no new dependencies.
+
+1. Fix phone margins. Text now touches the edge of the screen.
+2. Use one accent colour and thin lines. Remove the bands, shadows, and hover hints.
+3. Use an 880 px page, with text up to about 700 px wide.
+4. Keep the theme button on the menu row on phones.
+5. Follow the visitor's light or dark setting.
+6. Host the current fonts on the site instead of loading them from Google.
+7. Point the header's SoDa link to `odissei-soda.nl` instead of `www.odissei-soda.com`.
+8. Stop publishing `Gemfile` and `scripts/` on the site.
+
+The menu keeps its six items.
+
+## After approval
+
+Build the approved sections on the branch, one commit per section. Then update `README.md`, run `scripts/validate_publications.py`, and check every page on desktop and phone, in light and dark.
