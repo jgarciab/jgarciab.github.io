@@ -11,6 +11,7 @@ The full first plan is in the git history of this file.
 - Research: one box per line, which opens to show its papers. Grants in one list on the same page. No recent papers list.
 - Teaching: Machine Learning for Prediction 2026–; Processing Complex Data 2027–; Digital Trace Data, the summer school, and the data visualization workshop have no end year.
 - CV: no selected publications.
+- Team: Elena is co-supervised with Mahdi Shafiee Kamalabad and Peter Gerbrands, Özgür with Anastasia Giachanou. Daniel Oberski is promotor of both.
 
 ## Choices made while building
 
