@@ -10,3 +10,4 @@ exclude:
   - Gemfile.lock
   - vendor
   - research_workspace
+  - research/mem
