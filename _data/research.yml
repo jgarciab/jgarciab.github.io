@@ -1,41 +1,37 @@
 - title: Machine Learning in Social Science
   slug: machine-learning-social-science
   status: current
-  years: "2024-"
-  summary: What can machine-learning models reveal about social processes beyond prediction accuracy alone? This project uses high-dimensional and administrative data to identify where models generalize and where performance gaps point to substantive mechanisms.
-  tile_color: "#361c0e"
+  years: 2024–
+  summary: What can prediction tell us about society? I compare how well models predict life outcomes across groups, and use the gaps to find where current theories fall short.
 
 - title: Networks, Inequality and Polarization
   slug: networks-and-inequality
   status: current
-  years: "2024-"
-  summary: Social and institutional ties help structure inequality, mobility, and political polarization. The work combines network topology with behavioral and attitudinal data to trace how divisions emerge and persist over time.
-  tile_color: "#570211"
+  years: 2024–
+  summary: How do our ties shape who gets ahead and how we divide politically? I combine population-scale networks with survey and social media data to study mobility, voting, and polarization.
 
 - title: Taxation and Economic Crime
   slug: taxation-and-economic-crime
   status: current
-  years: "2017-"
-  summary: How do ownership structures and jurisdictional strategies enable tax avoidance and illicit financial flows? This research maps corporate power across countries to identify systemic patterns in economic crime.
-  tile_color: "#7e3110"
+  years: 2017–
+  summary: How do companies use ownership structures and jurisdictions to avoid tax or hide illicit money? I map corporate networks to estimate how much profit is shifted, where it goes, and who helps.
 
 - title: ODISSEI Social Data Science
   slug: odissei-social-data-science
   status: current
-  years: "2022-"
-  summary: ODISSEI SoDa combines collaborative research on shared Dutch data infrastructure with practical software development, building reusable tools and reproducible workflows for policy-relevant social science.
-  tile_color: "#004540"
+  years: 2022–
+  summary: How can social scientists make better use of registry and digital data? I lead the SoDa team, which works with researchers across the Netherlands on joint projects, open-source software, and training.
+  open_label: Paper and software
+  more: See the <a href="https://odissei-soda.nl/">SoDa website</a> for our projects, tutorials, workshops, and fellowships.
 
 - title: Corporate Power and Networks
   slug: corporate-networks
   status: previous
-  years: "2015-2019"
+  years: 2015–2019
   summary: Global corporate ownership networks can reveal who controls economic resources across borders. This project measured concentration and dependence, highlighting how offshore and intermediary jurisdictions organize influence.
-  tile_color: "#032c4d"
 
 - title: Stochasticity in Genetic Networks
   slug: stochasticity-genetic-networks
   status: previous
-  years: "2012-2015"
+  years: 2012–2015
   summary: Why do genetically identical cells behave differently over time? This work modeled stochastic gene-regulation dynamics to study pulsing, noise propagation, and how microscopic variability scales to population-level outcomes.
-  tile_color: "#360825"
