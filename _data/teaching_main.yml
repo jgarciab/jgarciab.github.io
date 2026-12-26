@@ -1,30 +1,33 @@
 - title: Network Science Summer School
-  band_class: tile-band-teaching-1
-  level: Summer school · Postgraduates and professionals
-  institution: Utrecht University
-  years: 2022, 2023, 2024
-  description: An intensive program introducing core network-science concepts for advanced students and professionals. The format combines theory, practical sessions, and applications across social and computational domains.
+  level: Postgraduates and professionals
+  institution: Utrecht Summer School (course director)
+  years: 2022–
+  description: A one-week introduction to network science, from describing networks to community detection, link prediction, and network inference, with practicals in Python and R.
   url: https://net-science.github.io/
 
 - title: Digital Trace Data
-  band_class: tile-band-teaching-2
-  level: Bachelor's level · Applied Data Science minor
+  level: Bachelor's, Applied Data Science minor
   institution: Utrecht University
-  years: 2023, 2024
-  description: Covers how to collect, clean, and analyze digital trace data in applied settings. Emphasis is on careful measurement, ethical collection and analysis, and awareness of biases and limitations in digital data.
+  years: 2023–
+  description: How to collect, clean, and analyze digital trace data, with emphasis on measurement, ethics, and bias.
   url: https://digitaltracedata.github.io/
 
-- title: Processing Complex Data
-  band_class: tile-band-teaching-3
-  level: Master's level · Methods and Statistics
+- title: Machine Learning for Prediction
+  level: Research master's, Methodology, Statistics and Data Science
   institution: Utrecht University
-  years: Upcoming
-  description: Focuses on practical pipelines for messy and high-dimensional social-science data. Students work through data integration, quality checks, and analysis-ready transformations for empirical research.
+  years: 2026–
+  url: https://ml4prediction.github.io/
+
+- title: Processing Complex Data
+  level: Research master's, Methodology, Statistics and Data Science
+  institution: Utrecht University
+  years: 2027–
+  description: Hackathon-style course in which each group takes one type of complex data from raw source to a baseline model, and teaches it to the class.
+  url: https://processingcomplexdata.github.io/
 
 - title: Data Visualization Workshop
-  band_class: tile-band-teaching-4
-  level: One-day workshop · Postgraduates and professionals
-  institution: Data Science Center, University of Amsterdam
-  years: 2019, 2022, 2023, 2024, 2025
-  description: Hands-on training in principled visualization design for clear and reproducible communication. Chart construction is linked to narrative storytelling so results are both accurate and understandable.
+  level: Postgraduates and professionals
+  institution: Data Science Centre, University of Amsterdam
+  years: 2019–
+  description: A hands-on day on designing clear, reproducible charts and using them to tell a story.
   url: https://github.com/jgarciab/workshop_data_viz
