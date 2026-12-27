@@ -1,18 +1,23 @@
-- title: Applied Data Science and Visualization
+- title: Applied Data Analysis and Visualisation
   url: https://adav-course-2022.netlify.app/
   institution: Utrecht University
-  note: "2023, 2024, 2025. Bachelor's level."
+  years: 2023–2025
+
+- title: Network Science workshop
+  url: https://odissei-soda.nl/workshops/network-science/
+  institution: SICSS-ODISSEI summer school
+  years: 2022–2023
+
+- title: Introduction to R
+  url: https://javier.science/R
+  institution: Utrecht University
+  years: 2021–2023
+
+- title: Web Scraping for Researchers
+  url: https://github.com/jgarciab/web_scraping
+  years: 2018–2020
 
 - title: Working with Data
   url: https://github.com/jgarciab/wwd2019
   institution: University of Amsterdam
-  note: "2017, 2018, 2019. Graduate level."
-
-- title: Introduction to R workshop
-  url: https://javier.science/R
-  institution: Utrecht University
-  note: "2021, 2022, 2023. For professionals."
-
-- title: Web Scraping workshop for researchers
-  url: https://github.com/jgarciab/web_scraping
-  note: "2018, 2019, 2020. Python, APIs, requests, and Selenium."
+  years: 2017–2019

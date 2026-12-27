@@ -7,26 +7,43 @@ permalink: /people/
 
 # Team
 
-{% assign current_people = site.data.people | where: "status", "current" %}
-{% assign previous_people = site.data.people | where: "status", "previous" %}
+<p class="lead">The people I work with day to day. For the full SoDa team, see the <a href="https://odissei-soda.nl/team/">SoDa website</a>.</p>
 
-{% include people_grid.html people=current_people %}
+{% assign current = site.data.people | where: "status", "current" %}
+{% assign previous = site.data.people | where: "status", "previous" %}
+{% assign other = site.data.other_master_students | sort: "period" | reverse %}
+
+<ul class="entries">
+  {% for person in current %}
+  <li class="entry person">
+    <img class="person-photo" src="{{ person.photo | relative_url }}" alt="">
+    <div>
+      <h3><a href="{{ person.link }}">{{ person.name }}</a><span class="years">{{ person.period }}</span></h3>
+      <p>{{ person.position }}. {{ person.topic }}</p>
+      <p class="meta">{{ person.note }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
 
 <h2>Former</h2>
-{% include people_grid.html people=previous_people %}
+<ul class="rows">
+  {% for person in previous %}
+  <li>
+    <span>{% if person.link %}<a href="{{ person.link }}">{{ person.name }}</a>{% else %}{{ person.name }}{% endif %}<br>
+    <span class="meta">{{ person.position }}. {{ person.note }}</span></span>
+    <span class="years">{{ person.period }}</span>
+  </li>
+  {% endfor %}
+</ul>
 
-<h2>Other Supervision</h2>
-{% assign other_supervision = site.data.other_master_students | sort: "period" | reverse %}
-<ul class="item-list supervision-list">
-  {% for item in other_supervision %}
-    <li>
-      <p class="item-title"><span class="item-year">{{ item.period }}</span>{{ item.label }}</p>
-      {% if item.thesis_title and item.thesis_link %}
-        <p><strong>Thesis:</strong> <a href="{{ item.thesis_link }}">{{ item.thesis_title }}</a></p>
-      {% elsif item.thesis_title %}
-        <p><strong>Thesis:</strong> {{ item.thesis_title }}</p>
-      {% endif %}
-      <p>{{ item.note }}</p>
-    </li>
+<h2>Other supervision</h2>
+<ul class="rows">
+  {% for item in other %}
+  <li>
+    <span>{{ item.label }}<br>
+    <span class="meta">{% if item.thesis_title %}Thesis: {{ item.thesis_title }}.{% else %}{{ item.note }}{% endif %}</span></span>
+    <span class="years">{{ item.period }}</span>
+  </li>
   {% endfor %}
 </ul>

@@ -1,12 +1,17 @@
 title: Javier Garcia-Bernardo
 description: >
-  Computational Social Scientist, Assistant Professor at Utrecht University. Research interests: (social) networks, inequality, prediction and explanation, tax avoidance, corporate power.
+  Assistant Professor of Social Data Science at Utrecht University and lead of the ODISSEI Social Data Science (SoDa) team. I study how networks shape inequality, polarization, and economic power.
 url: https://javier.science
 baseurl: ""
 markdown: kramdown
 permalink: pretty
+plugins:
+  - jekyll-redirect-from
 exclude:
   - README.md
+  - Gemfile
   - Gemfile.lock
   - vendor
   - research_workspace
+  - research/mem
+  - scripts

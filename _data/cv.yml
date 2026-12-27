@@ -15,10 +15,16 @@
 - title: Academic Timeline
   type: time_table
   contents:
-    - title: Assistant Professor in Methodology & Statistics
+    - title: Lead, ODISSEI Social Data Science (SoDa) team
+      institution: Utrecht University, the Netherlands
+      year: 2026–Present
+      description:
+        - Lead a team of data scientists, statisticians, and research engineers that supports computational social science across the Netherlands.
+    - title: Assistant Professor of Social Data Science
       institution: Utrecht University, the Netherlands
       year: Oct 2021–Present
       description:
+        - Department of Methodology, Statistics and Data Science.
         - Computational social science on inequality, polarization, taxation, and economic crime.
         - Research using population-scale administrative and social network data.
         - Development of software for social and behavioral science in the ODISSEI Social Data Science (SoDa) team.
@@ -46,7 +52,7 @@
       description_format: paragraph
       description:
         - "Consultancy projects for the International Monetary Fund (2021), the OECD Economics Department (2019, 2020), the World Bank Group Investment Climate Unit (2021), The Left Group in the European Parliament (GUE/NGL) (2021), the International Centre for Tax and Development at the University of Sussex (2020), and SEO Amsterdam Economics (2020)."
-    - title: PhD Candidate, PhD in Computational Political Science
+    - title: PhD in Computational Political Economy
       institution: University of Amsterdam, the Netherlands
       year: 2015–2020
       description:
@@ -72,7 +78,7 @@
   contents:
     - year: 2025
       items:
-        - "NWO Open Competition XS \"Embedded Lives\" (EUR 50k)"
+        - "NWO Open Competition XS \"Embedded Lives: Graph-Based Modeling of Population-Scale Life Courses\" (EUR 50k)"
         - text_before: "Timothy J. Sinclair Best Article Award (Review of International Political Economy), for \""
           link_text: "Unfollow the money: mapping the micro agents of international tax"
           text_after: "\" (with Saila Stausholm)"
@@ -80,7 +86,7 @@
     - year: 2024
       items:
         - "NWO VENI \"The Social Contexts of Upward Mobility: Advancing Theory through Novel Prediction Methods\" (EUR 320k)"
-        - "ZonMw BePrepared (co-applicant, UU share) \"Modeling citizens' vaccination choice profiles for more targeted interventions\" (EUR 146k, UU share)"
+        - "ZonMw (co-applicant) \"Modeling citizens' vaccination choice profiles for more targeted interventions\" (EUR 146k, UU share)"
         - "Applied Data Science (ADS) 2024 SIG grant (co-applicant) \"Leveraging LLMs for stance detection and political polarization\" (EUR 5k)"
     - year: 2022
       items:
