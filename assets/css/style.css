@@ -111,6 +111,7 @@ strong { font-weight: 500; }
 .app-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); }
 .app-card h3 { margin: 0.8rem 0.9rem 0.3rem; font-size: 1rem; color: var(--accent); }
 .app-card p { margin: 0 0.9rem 0.9rem; font-size: 0.93rem; line-height: 1.45; }
+.app-card .meta { margin-bottom: 0.3rem; font-size: 0.85rem; }
 
 /* Team */
 .person { display: flex; gap: 1rem; }
