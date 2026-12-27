@@ -7,7 +7,7 @@ permalink: /
 
 <div class="about">
 <div class="about-side">
-<img class="about-photo" src="{{ '/assets/img/photo_javier.png' | relative_url }}" alt="Javier Garcia-Bernardo">
+<img class="about-photo" src="{{ '/assets/img/photo_javier.jpg' | relative_url }}" alt="Javier Garcia-Bernardo">
 <p class="meta">j.garciabernardo [@] uu.nl<br>B.0.16 Sjoerd Groenmangebouw</p>
 </div>
 <div markdown="1">
