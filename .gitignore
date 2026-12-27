@@ -7,3 +7,6 @@ vendor/
 
 # Local research synthesis workspace (downloads, notes, parsed metadata)
 research_workspace/
+
+# Private working notes
+research/mem/
