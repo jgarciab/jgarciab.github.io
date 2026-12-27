@@ -1,0 +1,43 @@
+# `lines`: slugs from research.yml; the grant is also shown in those boxes.
+- name: "The Social Contexts of Upward Mobility"
+  url: https://www.nwo.nl/en/projects/viveni231s148
+  funder: NWO Veni
+  role: Principal Investigator
+  amount: EUR 320k
+  period: 2025–2029
+  lines: [machine-learning-social-science, networks-and-inequality]
+
+- name: "Embedded Lives: Graph-Based Modeling of Population-Scale Life Courses"
+  url: https://www.nwo.nl/en/projects/mlywp65251
+  funder: NWO Open Competition XS
+  role: Principal Investigator
+  amount: EUR 50k
+  period: 2026–2027
+  lines: [machine-learning-social-science]
+
+- name: "Uncovering the Dynamics of Belief Systems (PhD project of Özgür Togay)"
+  funder: Starter grant, Faculty of Social and Behavioural Sciences, Utrecht University
+  role: Co-applicant
+  period: 2024–
+  lines: [networks-and-inequality]
+
+- name: "Illicit financial flows (PhD project of Elena Candellone)"
+  funder: Co-funding, Anti Money Laundering Centre (AMLC)
+  role: Co-supervisor
+  period: Ongoing
+  lines: [taxation-and-economic-crime]
+
+- name: "Modeling citizens' vaccination choice profiles for more targeted interventions"
+  url: https://projecten.zonmw.nl/nl/project/het-modelleren-van-vaccinatie-keuze-profielen-van-burgers-voor-doelgerichtere-interventies
+  funder: ZonMw
+  role: Co-applicant
+  amount: EUR 146k (UU share)
+  period: 2024–2025
+  lines: [machine-learning-social-science, networks-and-inequality]
+
+- name: "Leveraging LLMs for Stance Detection and Political Polarization"
+  funder: Applied Data Science SIG grant, Utrecht University
+  role: Co-applicant
+  amount: EUR 5k
+  period: 2024–2025
+  lines: [networks-and-inequality]

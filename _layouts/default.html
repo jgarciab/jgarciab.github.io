@@ -6,16 +6,11 @@
     <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
     <meta name="description" content="{{ site.description }}">
     <link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Slab:wght@400;500;700&display=swap"
-    >
     <script>
       (function () {
         var storedTheme = localStorage.getItem("theme");
-        var theme = storedTheme === "light" || storedTheme === "dark" ? storedTheme : "light";
+        var theme = storedTheme === "light" || storedTheme === "dark" ? storedTheme
+          : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", theme);
       })();
     </script>
@@ -24,29 +19,27 @@
   <body>
     <header class="site-header">
       <div class="container header-row">
-        <div class="header-left">
+        <div>
           <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-          <p class="header-social-links">
+          <p class="header-links">
             <a href="https://github.com/jgarciab">GitHub</a>
             <span aria-hidden="true">|</span>
             <a href="https://scholar.google.com/citations?user=vdV5FNsAAAAJ">Google Scholar</a>
             <span aria-hidden="true">|</span>
-            <a href="https://www.odissei-soda.com/">SoDa Team</a>
+            <a href="https://odissei-soda.nl/">SoDa Team</a>
           </p>
         </div>
-        <div class="header-right">
-          <nav class="site-nav" aria-label="Main">
-            <a href="{{ '/' | relative_url }}"{% if page.nav_key == 'about' %} class="active"{% endif %}>About</a>
-            <a href="{{ '/research/' | relative_url }}"{% if page.nav_key == 'research' %} class="active"{% endif %}>Research</a>
-            <a href="{{ '/teaching/' | relative_url }}"{% if page.nav_key == 'teaching' %} class="active"{% endif %}>Teaching</a>
-            <a href="{{ '/apps/' | relative_url }}"{% if page.nav_key == 'apps' %} class="active"{% endif %}>Apps</a>
-            <a href="{{ '/cv/' | relative_url }}"{% if page.nav_key == 'cv' %} class="active"{% endif %}>CV</a>
-            <a href="{{ '/people/' | relative_url }}"{% if page.nav_key == 'people' %} class="active"{% endif %}>Team</a>
-            <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme">
-              <span class="theme-icon" aria-hidden="true"></span>
-            </button>
-          </nav>
-        </div>
+        <nav class="site-nav" aria-label="Main">
+          <a href="{{ '/' | relative_url }}"{% if page.nav_key == 'about' %} class="active"{% endif %}>About</a>
+          <a href="{{ '/research/' | relative_url }}"{% if page.nav_key == 'research' %} class="active"{% endif %}>Research</a>
+          <a href="{{ '/teaching/' | relative_url }}"{% if page.nav_key == 'teaching' %} class="active"{% endif %}>Teaching</a>
+          <a href="{{ '/apps/' | relative_url }}"{% if page.nav_key == 'apps' %} class="active"{% endif %}>Apps</a>
+          <a href="{{ '/cv/' | relative_url }}"{% if page.nav_key == 'cv' %} class="active"{% endif %}>CV</a>
+          <a href="{{ '/people/' | relative_url }}"{% if page.nav_key == 'people' %} class="active"{% endif %}>Team</a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme">
+            <span class="theme-icon" aria-hidden="true"></span>
+          </button>
+        </nav>
       </div>
     </header>
 
