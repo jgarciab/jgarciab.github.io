@@ -1,11 +1,10 @@
-- name: Taymara C. Abreu
+- name: ODISSEI SoDa team
   status: current
-  position: Data Scientist & Operations Manager, SoDa
-  period: 2025–
-  link: https://www.uu.nl/staff/TCAbreu
-  photo: /assets/img/people/taymara-abreu.jpg
-  topic: "Social epidemiology: vaccination decisions and health inequalities in administrative data."
-  note: Co-supervised with Vincent Buskens.
+  position: I lead this group of data scientists, statisticians, and research engineers
+  period: 2026–
+  link: https://odissei-soda.nl/team/
+  badge: SoDa
+  topic: We help researchers use computational methods and build open-source research software.
 
 - name: Elena Candellone
   status: current
@@ -24,6 +23,22 @@
   photo: /assets/img/people/ozgur-togay.jpg
   topic: Political polarization on social media, using language models and networks.
   note: "Co-supervised with Anastasia Giachanou. Promotor: Daniel Oberski."
+
+- name: Andrea Longobucco
+  status: current
+  position: PhD candidate, Utrecht University School of Economics
+  period: 2024–
+  link: https://www.uu.nl/staff/ALongobucco
+  photo: /assets/img/people/andrea-longobucco.jpg
+  topic: Corruption and economic and financial crime, using machine learning and AI tools.
+  note: Co-supervised with Joras Ferwerda, Marcel Boumans, and Brigitte Unger.
+
+- name: Taymara C. Abreu
+  status: previous
+  position: Postdoctoral Researcher
+  period: 2025–2026
+  link: https://www.uu.nl/staff/TCAbreu
+  note: Vaccination decisions and health inequalities in administrative data. Co-supervised with Vincent Buskens. Now Data Scientist & Operations Manager at SoDa.
 
 - name: Maas van Steenbergen
   status: previous
@@ -50,7 +65,7 @@
   position: MSc Student (Statistical and Economic Sciences)
   period: 2023–2024
   link: https://www.uu.nl/staff/ALongobucco
-  note: "Thesis: Graph Neural Networks in Combating Financial Crime. Now PhD candidate at Utrecht University School of Economics."
+  note: "Thesis: Graph Neural Networks in Combating Financial Crime."
 
 - name: Daniel Hansen
   status: previous

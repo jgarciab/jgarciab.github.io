@@ -21,7 +21,7 @@ permalink: /teaching/
 
 ## Interactive apps
 
-I build small browser apps that make core ideas visible, such as [community detection](https://javier.science/marimo_community_detection/), [the bias–variance tradeoff](https://javier.science/marimo_bias_variance_app/), and [Schelling segregation](https://javier.science/marimo_schelling/). [See all {{ site.data.apps | size }} apps](/apps/).
+I build small browser apps that make core ideas visible, such as [community detection](https://javier.science/marimo_community_detection/), [the bias–variance tradeoff](https://javier.science/marimo_bias_variance_app/), and [Schelling segregation](https://javier.science/marimo_schelling/). [See all apps](/apps/).
 
 ## Other courses and workshops
 

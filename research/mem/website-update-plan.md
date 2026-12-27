@@ -1,17 +1,17 @@
 # Website update
 
 Branch: `jgb/peaceful-clarke-0yt5qf`. Last updated: 2026-12-27.
-Status: built on the branch, waiting for Javier's review. Not merged, so the live site is unchanged.
+Status: first version merged (pull request 11). A second round of edits is on the branch.
 The full first plan is in the git history of this file.
 
 ## Decisions by Javier
 
-- About: Javier's own text, used word for word. Title: Assistant Professor of Social Data Science.
+- About: Javier's own text, without the paragraph on prediction and the Veni project. Title: Assistant Professor of Social Data Science.
 - SoDa lead since 2026. PhD in Computational Political Economy.
 - Research: one box per line, which opens to show its papers. Each box also shows its grants, and all grants are in one list on the same page. No recent papers list.
 - Teaching: Machine Learning for Prediction 2026–; Processing Complex Data 2027–; Digital Trace Data, the summer school, and the data visualization workshop have no end year.
 - CV: no selected publications.
-- Team: Elena is co-supervised with Mahdi Shafiee Kamalabad and Peter Gerbrands, Özgür with Anastasia Giachanou. Daniel Oberski is promotor of both.
+- Team: Elena is co-supervised with Mahdi Shafiee Kamalabad and Peter Gerbrands, Özgür with Anastasia Giachanou. Daniel Oberski is promotor of both. Andrea Longobucco is listed as a current PhD candidate; Taymara Abreu is under Former as postdoc; the SoDa team has its own row.
 
 ## Choices made while building
 
@@ -24,4 +24,4 @@ The full first plan is in the git history of this file.
 
 - Dates: the ZonMw project is 2024–2025 according to search results. The ADS grant, the starter grant, and AMLC: no dates found online. Veni (2025–2029) and Embedded Lives (2026–2027) are confirmed on nwo.nl.
 - Which grants belong to which research line follows the old project pages.
-- Team: job titles and current positions come from search results.
+- Team: job titles and current positions come from search results. Andrea's supervisors come from the UU project page. The end year of Taymara's postdoc (2026) is assumed.
