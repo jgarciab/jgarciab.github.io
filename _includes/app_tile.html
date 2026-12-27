@@ -1,5 +1,6 @@
 <a class="app-card" href="{{ include.item.url }}">
   <img src="{{ include.item.image | relative_url }}" alt="" loading="lazy">
   <h3>{{ include.item.title }}</h3>
+  <p class="meta">{{ include.item.topic }}</p>
   <p>{{ include.item.description }}</p>
 </a>

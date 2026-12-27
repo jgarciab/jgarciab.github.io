@@ -7,7 +7,7 @@ permalink: /people/
 
 # Team
 
-<p class="lead">The people I work with day to day. For the full SoDa team, see the <a href="https://odissei-soda.nl/team/">SoDa website</a>.</p>
+<p class="lead">The people I work with day to day.</p>
 
 {% assign current = site.data.people | where: "status", "current" %}
 {% assign previous = site.data.people | where: "status", "previous" %}
@@ -16,11 +16,11 @@ permalink: /people/
 <ul class="entries">
   {% for person in current %}
   <li class="entry person">
-    <img class="person-photo" src="{{ person.photo | relative_url }}" alt="">
+    {% if person.photo %}<img class="person-photo" src="{{ person.photo | relative_url }}" alt="">{% else %}<span class="person-photo person-badge" aria-hidden="true">{{ person.badge }}</span>{% endif %}
     <div>
       <h3><a href="{{ person.link }}">{{ person.name }}</a><span class="years">{{ person.period }}</span></h3>
       <p>{{ person.position }}. {{ person.topic }}</p>
-      <p class="meta">{{ person.note }}</p>
+      {% if person.note %}<p class="meta">{{ person.note }}</p>{% endif %}
     </div>
   </li>
   {% endfor %}

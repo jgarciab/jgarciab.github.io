@@ -41,3 +41,9 @@
   amount: EUR 5k
   period: 2024–2025
   lines: [networks-and-inequality]
+
+- name: "Evaluating sociological models of educational attainment using Graph Neural Networks"
+  funder: Applied Data Science fund
+  role: Co-applicant
+  period: "2023"
+  lines: [machine-learning-social-science, networks-and-inequality]

@@ -17,7 +17,7 @@ Minimal Jekyll website for GitHub Pages.
   - `items`: one canonical record per publication.
   - `by_project`: ordered publication IDs shown in each research box. List each paper in one box.
 - `_data/teaching_main.yml`, `_data/teaching_other.yml`: main courses (also shown on the CV) and other courses/workshops.
-- `_data/apps.yml`: apps, shown in file order within each topic.
+- `_data/apps.yml`: apps, shown in file order in one grid.
 - `_data/people.yml`, `_data/other_master_students.yml`: team and supervision entries.
 - `_data/cv.yml`: CV sections.
 
