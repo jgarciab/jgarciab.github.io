@@ -329,7 +329,7 @@ items:
     title: 'A Nationwide Study of the Effects of Parental Income and Education on Infant Health at Birth in The Netherlands: Mediating Role of Pollution and Pesticides'
     authors: N Ali, J Garcia-Bernardo
     year: 2026
-    venue: International Journal for Population Data Science
+    venue: International Journal of Population Data Science (conference proceedings)
     url: https://doi.org/10.23889/ijpds.v11i5.3809
   linkedin-advertising-reach-data-2026:
     title: 'A Practical Guide to LinkedIn Advertising Reach Data for Social Science: Methods, Challenges, and Five Applications'
@@ -347,7 +347,7 @@ items:
     title: 'WebSweep: a Python library for high-throughput web scraping for researchers'
     authors: J Garcia-Bernardo, P Gerbrands, B Koemans
     year: 2026
-    venue: Software
+    venue: Zenodo software release
     url: https://doi.org/10.5281/zenodo.18980898
   indirect-costs-of-corporate-tax-avoidance-2022:
     title: The indirect costs of corporate tax avoidance exacerbate cross-country inequality
