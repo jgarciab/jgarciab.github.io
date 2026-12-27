@@ -123,11 +123,11 @@ strong { font-weight: 500; }
 .cv-map { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 0.35rem 0.8rem; margin: 0; }
 .cv-map dt { color: var(--muted); }
 .cv-map dd { margin: 0; }
-.cv ul:not(.entries):not(.rows) { margin: 0.2rem 0 0; padding-left: 1.1rem; }
+.cv ul:not(.entries):not(.rows):not(.cv-awards) { margin: 0.2rem 0 0; padding-left: 1.1rem; }
 .cv .entry { padding: 0.75rem 0; }
 .cv .entry h3 { font: 500 1rem "Roboto", sans-serif; }
 .cv-awards li { padding: 0.15rem 0; }
-.cv-awards > li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); }
+.cv-awards > li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline; }
 .cv .cv-awards { padding: 0; list-style: none; }
 
 /* Phones */
