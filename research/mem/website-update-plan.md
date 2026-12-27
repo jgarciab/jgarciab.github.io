@@ -1,6 +1,6 @@
 # Website update
 
-Branch: `jgb/peaceful-clarke-0yt5qf`. Last updated: 2026-12-26.
+Branch: `jgb/peaceful-clarke-0yt5qf`. Last updated: 2026-12-27.
 Status: built on the branch, waiting for Javier's review. Not merged, so the live site is unchanged.
 The full first plan is in the git history of this file.
 
@@ -8,7 +8,7 @@ The full first plan is in the git history of this file.
 
 - About: Javier's own text, used word for word. Title: Assistant Professor of Social Data Science.
 - SoDa lead since 2026. PhD in Computational Political Economy.
-- Research: one box per line, which opens to show its papers. Grants in one list on the same page. No recent papers list.
+- Research: one box per line, which opens to show its papers. Each box also shows its grants, and all grants are in one list on the same page. No recent papers list.
 - Teaching: Machine Learning for Prediction 2026–; Processing Complex Data 2027–; Digital Trace Data, the summer school, and the data visualization workshop have no end year.
 - CV: no selected publications.
 - Team: Elena is co-supervised with Mahdi Shafiee Kamalabad and Peter Gerbrands, Özgür with Anastasia Giachanou. Daniel Oberski is promotor of both.
@@ -22,6 +22,6 @@ The full first plan is in the git history of this file.
 
 ## To confirm
 
-- Dates: Veni 2025–2029 (NWO) and the ZonMw project 2024–2025 (ZonMw). Embedded Lives, the ADS grant, the starter grant, and AMLC: no dates found online.
-- Machine Learning for Prediction has no description, because the course site could not be opened from the working environment.
+- Dates: the ZonMw project is 2024–2025 according to search results. The ADS grant, the starter grant, and AMLC: no dates found online. Veni (2025–2029) and Embedded Lives (2026–2027) are confirmed on nwo.nl.
+- Which grants belong to which research line follows the old project pages.
 - Team: job titles and current positions come from search results.

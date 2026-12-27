@@ -12,7 +12,7 @@ Minimal Jekyll website for GitHub Pages.
 
 ## Data Files
 - `_data/research.yml`: research lines, one box each on the Research page (title, years, status, summary).
-- `_data/grants.yml`: grants listed at the bottom of the Research page.
+- `_data/grants.yml`: grants listed at the bottom of the Research page, and in the boxes named in `lines`.
 - `_data/publications.yml`: publication metadata and per-project publication mapping.
   - `items`: one canonical record per publication.
   - `by_project`: ordered publication IDs shown in each research box. List each paper in one box.

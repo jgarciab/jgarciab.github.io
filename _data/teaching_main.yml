@@ -16,6 +16,7 @@
   level: Research master's, Methodology, Statistics and Data Science
   institution: Utrecht University
   years: 2026–
+  description: "How to build, tune, and evaluate models that predict well: cross-validation, splines, tree ensembles, neural networks, and forecasting, with an eye for the trade-off between bias and variance."
   url: https://ml4prediction.github.io/
 
 - title: Processing Complex Data

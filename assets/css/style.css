@@ -101,6 +101,7 @@ strong { font-weight: 500; }
 .box-text { display: block; max-width: 44rem; margin: 0.25rem 0 0.4rem; }
 .box-toggle::before { content: ""; display: inline-block; width: 0.4em; height: 0.4em; margin-right: 0.55em; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-0.1em) rotate(-45deg); }
 .box[open] .box-toggle::before { transform: translateY(-0.2em) rotate(45deg); }
+.box-body h4 { font: 500 1.05rem "Roboto Slab", Georgia, serif; margin: 1rem 0 0.2rem; }
 .box-body { margin: 0 1.1rem; padding: 0.6rem 0 0.8rem; border-top: 1px solid var(--line); }
 
 /* Apps */

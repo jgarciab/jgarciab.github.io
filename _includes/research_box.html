@@ -1,9 +1,10 @@
 {% assign ids = site.data.publications.by_project[include.item.slug] %}
+{% assign grants = site.data.grants | where_exp: "grant", "grant.lines contains include.item.slug" %}
 <details class="box" id="{{ include.item.slug }}">
   <summary>
     <span class="box-head"><h3>{{ include.item.title }}</h3><span class="years">{{ include.item.years }}</span></span>
     <span class="box-text">{{ include.item.summary }}</span>
-    <span class="box-toggle meta">{% if include.item.open_label %}{{ include.item.open_label }}{% else %}{{ ids.size }} papers{% endif %}</span>
+    <span class="box-toggle meta">{% if include.item.open_label %}{{ include.item.open_label }}{% else %}{{ ids.size }} papers{% endif %}{% if grants.size > 0 %} · {{ grants.size }} grant{% if grants.size > 1 %}s{% endif %}{% endif %}</span>
   </summary>
   <div class="box-body">
     <ul class="pubs">
@@ -18,6 +19,17 @@
       </li>
       {% endfor %}
     </ul>
+    {% if grants.size > 0 %}
+    <h4>Grants</h4>
+    <ul class="pubs">
+      {% for grant in grants %}
+      <li>
+        <p class="pub-title">{% if grant.url %}<a href="{{ grant.url }}">{{ grant.name }}</a>{% else %}{{ grant.name }}{% endif %}</p>
+        <p class="meta">{{ grant.funder }} · {{ grant.period }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
     {% if include.item.more %}<p class="meta">{{ include.item.more }}</p>{% endif %}
   </div>
 </details>
