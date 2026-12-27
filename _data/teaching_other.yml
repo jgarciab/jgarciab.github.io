@@ -1,12 +1,12 @@
+- title: Network analysis and causal analysis
+  url: https://sicss.io/2026/odissei/
+  institution: SICSS-ODISSEI summer school
+  years: 2022–
+
 - title: Applied Data Analysis and Visualisation
   url: https://adav-course-2022.netlify.app/
   institution: Utrecht University
   years: 2023–2025
-
-- title: Network Science workshop
-  url: https://odissei-soda.nl/workshops/network-science/
-  institution: SICSS-ODISSEI summer school
-  years: 2022–2023
 
 - title: Introduction to R
   url: https://javier.science/R
@@ -15,7 +15,7 @@
 
 - title: Web Scraping for Researchers
   url: https://github.com/jgarciab/web_scraping
-  years: 2018–2020
+  years: 2017–2020
 
 - title: Working with Data
   url: https://github.com/jgarciab/wwd2019

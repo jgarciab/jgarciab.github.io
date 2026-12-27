@@ -27,6 +27,12 @@ permalink: /cv/
   </li>
   {% endfor %}
 </ul>
+{% elsif section.render == "rows" %}
+<ul class="rows">
+  {% for item in section.contents %}
+  <li><span>{% if item.url %}{{ item.text_before }}<a href="{{ item.url }}">{{ item.link_text }}</a>{{ item.text_after }}{% else %}{{ item.text }}{% endif %}</span><span class="years">{{ item.year }}</span></li>
+  {% endfor %}
+</ul>
 {% else %}
 <ul class="entries">
   {% for item in section.contents %}

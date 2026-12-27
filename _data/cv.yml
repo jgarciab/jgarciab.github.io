@@ -29,6 +29,7 @@
         - Research using population-scale administrative and social network data.
         - Development of software for social and behavioral science in the ODISSEI Social Data Science (SoDa) team.
         - Associate Member of the Centre for Complex Systems Studies (CCSS), Utrecht University.
+        - Member of the AI & Finance Lab, Utrecht University.
     - title: Postdoctoral Researcher in Social Complexity
       institution: University of Amsterdam, the Netherlands
       year: Jun 2021–Oct 2021
@@ -97,6 +98,7 @@
           link_text: "Competing for capitals: the great fragmentation of the firm and varieties of FDI attraction profiles in the European Union"
           text_after: "\" (with A. Reurink)"
           url: "https://www.tandfonline.com/doi/pdf/10.1080/09692290.2020.1737564?download=true"
+        - Complex Systems Service Award, for the Winter Workshop on Complex Systems (shared with the other organizers)
     - year: 2021
       items:
         - First prize in the "V Open Data Contest of the Community of Castilla y León (Spain)" for the website repuebla.me
@@ -115,3 +117,27 @@
     - year: 2015
       items:
         - Computer Science Graduate Award for Outstanding Performance and Greatest Promise of Success
+
+- title: Community
+  type: time_table
+  render: rows
+  contents:
+    - year: 2022–Present
+      text_before: "Co-organizer, "
+      link_text: Special Interest Group Network Science
+      text_after: ", Utrecht University"
+      url: https://www.uu.nl/en/research/applied-data-science/special-interest-group-network-science
+    - text: Member, AI & Finance Lab, Utrecht University
+    - year: 2025
+      text_before: "Co-organizer, "
+      link_text: NetSci 2025 International Conference
+      text_after: ", Maastricht"
+      url: https://netsci2025.github.io
+    - year: 2018–2021
+      text: Steering committee, Winter Workshop on Complex Systems; co-organizer of the 2018 edition and the first online edition (2021)
+    - year: 2018–2021
+      text_before: "Co-founder, "
+      link_text: Computational Social Science Amsterdam
+      url: http://cssamsterdam.github.io/
+    - year: 2019
+      text: Co-organizer, International Conference on Computational Social Science (IC2S2), Amsterdam, including a symposium for young scholars and a datathon on political polarization
