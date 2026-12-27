@@ -88,6 +88,9 @@
         - "NWO VENI \"The Social Contexts of Upward Mobility: Advancing Theory through Novel Prediction Methods\" (EUR 320k)"
         - "ZonMw (co-applicant) \"Modeling citizens' vaccination choice profiles for more targeted interventions\" (EUR 146k, UU share)"
         - "Applied Data Science (ADS) 2024 SIG grant (co-applicant) \"Leveraging LLMs for stance detection and political polarization\" (EUR 5k)"
+    - year: 2023
+      items:
+        - "Applied Data Science fund grant (co-applicant) \"Evaluating sociological models of educational attainment using Graph Neural Networks\""
     - year: 2022
       items:
         - text_before: "Best paper prize of the Society of Friends and Alumni of the MPIfG, for \""
